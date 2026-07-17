@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Custom scrollbars for a premium dark interface */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme('colors.slate.950');
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.slate.800');
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.brand.600');
+  }
+  
+  body {
+    background-color: #020617; /* slate-950 */
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Premium backdrop glassmorphic panels */
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 shadow-2xl;
+  }
+  
+  /* Input element styling */
+  .form-input {
+    @apply w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-300;
+  }
+
+  /* Form labels */
+  .form-label {
+    @apply block text-sm font-medium text-slate-400 mb-1.5 tracking-wide uppercase text-xs;
+  }
+}
+
+/* Custom background animation layout */
+.radial-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15) 0%, rgba(2, 6, 23, 0) 70%);
+}
