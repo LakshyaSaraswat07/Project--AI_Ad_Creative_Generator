@@ -39,6 +39,15 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Serve frontend static assets
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+// Serve index.html for any other requests (React Router fallback)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+});
+
 // Global Fallback Error Handler
 app.use((err, req, res, next) => {
   console.error('[Server Error]', err.stack || err);
