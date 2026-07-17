@@ -137,7 +137,7 @@ export default function App() {
           <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4 flex items-start gap-3">
             <AlertCircle className="text-amber-500 flex-shrink-0 mt-0.5" size={16} />
             <div className="text-xs text-slate-400 leading-normal">
-              <span className="font-semibold text-slate-200">Local environment detection alert:</span> The frontend cannot reach the API server at <code className="bg-slate-900 border border-slate-850 px-1 py-0.5 rounded text-amber-400 font-mono text-[10px]">http://localhost:5000</code>. 
+              <span className="font-semibold text-slate-200">Local environment detection alert:</span> The frontend cannot reach the API server at <code className="bg-slate-900 border border-slate-850 px-1 py-0.5 rounded text-amber-400 font-mono text-[10px]">{import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}</code>. 
               Please ensure your Node.js backend server is running. You can start it by running <code className="bg-slate-900 border border-slate-850 px-1 py-0.5 rounded text-brand-400 font-mono text-[10px]">npm run start</code> or <code className="bg-slate-900 border border-slate-850 px-1 py-0.5 rounded text-brand-400 font-mono text-[10px]">npm run dev</code> inside the <code className="font-mono text-[10px] text-slate-300">/backend</code> folder.
             </div>
           </div>
